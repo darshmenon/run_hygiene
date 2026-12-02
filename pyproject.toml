@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "run_hygiene"
+version = "0.1.0"
+description = "Two small checks for experiment runs: lock a pass rule before the run and verify it was not changed, and flag a frozen probe that reads a flat value while the reference moves"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.8"
+dependencies = ["numpy"]
+
+[project.scripts]
+run_hygiene = "run_hygiene.cli:main"
+
+[tool.setuptools]
+packages = ["run_hygiene"]
