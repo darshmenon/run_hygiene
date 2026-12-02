@@ -37,3 +37,24 @@ def align(t_meas, meas, t_ref, ref):
     t = t_meas[keep]
     r = np.stack([np.interp(t, t_ref, ref[:, k]) for k in range(ref.shape[1])], 1)
     return t, meas[keep], r
+
+
+def plot_probe(t, measured, reference, hits, path, title='probe vs reference'):
+    """PNG: measured and reference per dimension over time, frozen stretches shaded red."""
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    t = np.asarray(t, float)
+    m = np.asarray(measured, float).reshape(len(t), -1)
+    r = np.asarray(reference, float).reshape(len(t), -1)
+    fig, axes = plt.subplots(m.shape[1], 1, figsize=(8, 2.6 * m.shape[1]), sharex=True, squeeze=False)
+    for k, ax in enumerate(axes[:, 0]):
+        ax.plot(t, r[:, k], c='#888888', label='reference')
+        ax.plot(t, m[:, k], c='#1f77b4', label='measured')
+        for s, e, _ in hits:
+            ax.axvspan(s, e, color='#d62728', alpha=0.15, label='frozen' if k == 0 and (s, e) == hits[0][:2] else None)
+        ax.set_ylabel(f'dim {k}')
+    axes[0, 0].legend(loc='best', fontsize=8)
+    axes[0, 0].set_title(title)
+    axes[-1, 0].set_xlabel('time (s)')
+    fig.tight_layout(); fig.savefig(path, dpi=110); plt.close(fig)

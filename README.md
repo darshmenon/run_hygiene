@@ -14,7 +14,7 @@ python3 -m run_hygiene verify rule.md --results out/*.json   # after it
 ## 2. Catch a frozen probe
 
 ```bash
-python3 -m run_hygiene probe-check probe.log reference.csv --cols x y --min-s 30
+python3 -m run_hygiene probe-check probe.log reference.csv --cols x y --min-s 30 --plot probe.png
 ```
 
 Flags a stretch where the measured signal is flat (range below `--flat-tol` in every column for at least `--min-s` seconds) while the reference moved by more than `--ref-move`. Generic flatline detectors (tseda, autom8qc, NREL FLASC, open-fdd) only see a flat series; a probe frozen on a plausible value is only wrong because the reference keeps moving, so this compares the two. If both are still, nothing is reported.
@@ -36,3 +36,7 @@ Used on a 3D-lidar SLAM trial in the rosnav simulation (Gazebo maze, headless, 6
 - Checked on synthetic series only for the frozen case. On a real probe log (a 3D SLAM run) the reference recording covered only the last part of the run, after the probe had recovered, so the real frozen stretch could not be tested.
 
 Apache-2.0.
+
+![frozen probe example](docs/frozen_probe_example.png)
+
+`--plot` draws measured vs reference with frozen stretches shaded (synthetic example above; needs matplotlib).

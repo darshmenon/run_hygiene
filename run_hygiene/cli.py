@@ -8,7 +8,7 @@ import re
 import sys
 
 from .ledger import lock, verify
-from .probe import align, frozen_windows
+from .probe import align, frozen_windows, plot_probe
 
 
 def _read_series(path, cols):
@@ -52,6 +52,7 @@ def main(argv=None):
     p.add_argument('--flat-tol', type=float, default=0.01)
     p.add_argument('--ref-move', type=float, default=0.5)
     p.add_argument('--min-s', type=float, default=30.0)
+    p.add_argument('--plot', metavar='PNG', help='also draw measured vs reference with frozen stretches shaded (needs matplotlib)')
     a = ap.parse_args(argv)
     if a.cmd == 'lock':
         e = lock(a.rule)
@@ -69,6 +70,8 @@ def main(argv=None):
     print(f'{len(t)} aligned samples, {t[0]:.0f}-{t[-1]:.0f} s' if len(t) else 'no overlap between measured and reference times')
     for s, e, mv in hits:
         print(f'FROZEN {s:.0f}-{e:.0f} s: measured flat (< {a.flat_tol}) while reference moved {mv:.2f}')
+    if a.plot and len(t):
+        plot_probe(t, m, r, hits, a.plot)
     print('PROBE FROZEN' if hits else 'no frozen probe found')
     return 1 if hits else 0
 
