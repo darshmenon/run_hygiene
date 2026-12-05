@@ -1,3 +1,8 @@
 __pycache__/
 *.egg-info/
 .pytest_cache/
+
+# claimcheck stays local
+run_hygiene/claimcheck.py
+tests/test_claimcheck.py
+tests/claimcheck_samples/
